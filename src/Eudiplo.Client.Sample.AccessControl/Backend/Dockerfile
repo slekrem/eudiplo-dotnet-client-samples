@@ -15,7 +15,7 @@ COPY src/Eudiplo.Client.Sample.AccessControl/Backend/ Eudiplo.Client.Sample.Acce
 WORKDIR /src/Eudiplo.Client.Sample.AccessControl/Backend
 RUN dotnet publish -c Release -o /app --self-contained false
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0
+FROM mcr.microsoft.com/dotnet/aspnet:11.0
 WORKDIR /app
 COPY --from=build /app .
 ENTRYPOINT ["dotnet", "Eudiplo.Client.Sample.AccessControl.Backend.dll"]
