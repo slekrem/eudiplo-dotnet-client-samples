@@ -8,7 +8,7 @@
 # the nuget.org-only package source); without them in the build context, the restore
 # either fails to resolve Eudiplo.Client's version or basic BCL types fail to resolve:
 #   docker build -f src/Eudiplo.Client.Sample.AccessControl/Backend/Dockerfile -t gate-backend .
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 COPY Directory.Build.props Directory.Packages.props NuGet.Config ./
 COPY src/Eudiplo.Client.Sample.AccessControl/Backend/ Eudiplo.Client.Sample.AccessControl/Backend/
